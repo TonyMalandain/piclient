@@ -12,11 +12,25 @@ NEW_USER="thinclient"
 # 1. Validation
 if [ -z "$REMOTE_IP" ] || [ -z "$REMOTE_USER" ] || [ -z "$REMOTE_PASS" ]; then
     echo "❌ Error: Missing arguments."
-    echo "Usage: curl ... | sudo bash -s -- <IP> <USER> <PASS>"
+    echo "Usage: setup.sh <IP> <USER> <PASS>"
+    exit 1
+fi
+. /etc/os-release
+
+if [ "${ID:-}" != "raspbian" ]; then
+    echo "❌ Error: Unsupported OS detected (${ID:-unknown}). This setup script requires Raspberry Pi OS (raspbian)."
+    exit 1
+fi
+if [ -z "$VERSION_ID" ]; then
+    echo "❌ Error: Could not determine OS version from /etc/os-release."
+    exit 1
+fi
+if [ "$VERSION_ID" -lt 8 ]; then
+    echo "❌ Error: Debian $VERSION_ID (${VERSION_CODENAME:-unknown}) predates systemd — not supported."
     exit 1
 fi
 
-echo "🚀 Installing Thin Client..."
+echo "🚀 Installing Thin Client (OS detected: ${VERSION_CODENAME:-unknown} / Debian $VERSION_ID)..."
 
 # 2. Check for Conflicting Display Manager
 if systemctl is-enabled display-manager.service &>/dev/null; then
@@ -41,7 +55,7 @@ fi
 
 # 3. Install Dependencies
 apt-get update
-apt-get install -y sway freerdp2-wayland
+apt-get install freerdp3-sdl
 
 # 4. Create Dedicated User
 if ! id "$NEW_USER" &>/dev/null; then

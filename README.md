@@ -25,6 +25,14 @@ Run this command on a fresh installation of Raspberry Pi OS Lite. Replace the pl
 curl -sSL https://raw.githubusercontent.com/TonyMalandain/piclient/refs/heads/main/setup.sh | sudo bash -s -- <REMOTE_IP> <USERNAME> <PASSWORD>
 ```
 
+> **Running a desktop image (e.g. Raspberry Pi Desktop)?**
+> If a display manager such as `lightdm` is already running, the script will refuse to install over it. Disable it first, then reboot:
+> ```bash
+> sudo systemctl disable lightdm
+> sudo reboot
+> ```
+> Re-run the install command after the system comes back up.
+
 ---
 
 ## Setup Script
