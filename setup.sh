@@ -77,7 +77,7 @@ LOG=/home/$NEW_USER/rdp.log
 rm -f "\$LOG"
 while true; do
     echo "[\$(date)] Starting wlfreerdp..." >> "\$LOG"
-    wlfreerdp /v:$REMOTE_IP /u:$REMOTE_USER /p:$REMOTE_PASS /f /cert:ignore /network:auto >> "\$LOG" 2>&1
+    sdl-freerdp3 /v:$REMOTE_IP /u:$REMOTE_USER /p:$REMOTE_PASS /f /cert:ignore /network:auto >> "\$LOG" 2>&1
     echo "[\$(date)] wlfreerdp exited with code \$?" >> "\$LOG"
     sleep 2
 done
