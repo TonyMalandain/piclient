@@ -1,3 +1,26 @@
+> # ⚠️ This project has moved
+>
+> ### → **[TonyMalandain/encore](https://github.com/TonyMalandain/encore)**
+>
+> This repository was the first attempt. It is no longer developed and is kept
+> read-only for reference.
+>
+> **Encore** does the same core thing — turn an old machine into a terminal that
+> shows a remote desktop session and nothing else, and give you the old machine
+> back when you switch it off — but with a deliberately narrower promise:
+>
+> - It is **not** about centralizing files, managing updates, or parental
+>   controls. Those belong to the machine you connect to and to the accounts on
+>   it, not to the terminal.
+> - It targets **apt-family Linux with Wayland and systemd**, on no particular
+>   hardware, rather than Raspberry Pi specifically. A Pi qualifies if it meets
+>   those conditions.
+> - Installing is a clone and a script. Uninstalling gives the machine back.
+>
+> Everything below is the original README, unchanged.
+
+---
+
 # Raspberry Pi Thin Client Setup
 
 Turn any Raspberry Pi into a **zero-maintenance thin client** that boots straight into a remote Windows or Linux desktop — with a single command.
